@@ -1,0 +1,20 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: lucasqreis
+# "app" enables Serverless Framework Dashboard features and sharing them with other Services.
+app: my-first-app
+service: my-first-lambda
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: eu-west-2
+  profile: qiross
+  stage: ${opt:stage, 'dev'}
+
+functions:
+  hello:
+    handler: handler.hello
+    events:
+      - http:
+          path: hello
+          method: get
